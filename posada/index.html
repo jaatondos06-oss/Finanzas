@@ -96,6 +96,27 @@ footer a{color:var(--muted)}
       <input type="text" id="voter" placeholder="Tu nombre" maxlength="40" autocomplete="name">
     </div>
     <div id="cats"></div>
+    <button class="btn" id="send" type="button">Enviar mis votos 🎄</button>
+    <div id="voteMsg"></div>
+  </section>
+
+  <section id="thanks" class="thanks" hidden>
+    <p class="big">🎉</p>
+    <h2 style="font-family:var(--display);font-size:30px;margin:0 0 8px">¡Gracias, <span id="thanksName"></span>!</h2>
+    <p class="sub">Tus votos quedaron registrados. Los ganadores se anuncian en la fiesta.</p>
+    <button class="btn secondary" id="again" type="button">Cambiar mis votos</button>
+  </section>
+
+  <!-- ====== PANEL ====== -->
+  <section id="panel" hidden>
+    <div class="card" id="pinCard">
+      <label class="lbl" for="pin">PIN del anfitrión</label>
+      <div class="row">
+        <input type="password" id="pin" inputmode="numeric" placeholder="••••">
+        <button class="btn gold" id="enter" type="button">Entrar</button>
+      </div>
+      <div id="pinMsg"></div>
+    </div>
     <div id="panelBody" hidden>
       <div class="card">
         <div class="stat"><span class="live"><i></i> En vivo</span><span><b id="totalVotes">0</b> votantes</span></div>
