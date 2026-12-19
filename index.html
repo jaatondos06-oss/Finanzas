@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Premios de la Posada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: una columna angosta tipo boleta de premios, fondo noche navideña, oro para lo que importa */
+:root{
+  --bg:#0f1f1a; --bg2:#15302a; --card:#1b3a32; --line:#2a5447;
+  --fg:#f6efe2; --muted:#b9c9bf; --gold:#f2c14e; --gold2:#ffe29a; --red:#e2463f; --green:#49b97a;
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+body{min-height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background:
+   radial-gradient(900px 500px at 50% -10%,#24473c 0%,transparent 60%),
+   var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lights{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
+.lights i{width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;display:block;box-shadow:0 0 12px currentColor;animation:tw 2.4s infinite}
+.lights i:nth-child(odd){color:var(--red);background:var(--red)}
+.lights i:nth-child(even){color:var(--gold);background:var(--gold)}
+.lights i:nth-child(3n){color:var(--green);background:var(--green);animation-delay:.8s}
+.lights i:nth-child(4n){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,9vw,48px);line-height:1;margin:0;text-align:center;letter-spacing:-.02em;text-wrap:balance}
+h1 span{display:block;color:var(--gold);font-style:italic;font-weight:700;font-size:.55em;letter-spacing:0;margin-top:8px}
+.sub{text-align:center;color:var(--muted);margin:14px 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+label.lbl,.eyebrow{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+input[type=text],input[type=password]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cat h2{font-family:var(--display);font-size:24px;margin:0 0 4px;font-weight:900}
+.cat p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1f05;font-weight:700}
+.btn{width:100%;font:inherit;font-weight:700;font-size:18px;padding:16px;border-radius:14px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:6px}
+.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:500;font-size:15px;padding:12px}
+.btn.gold{background:var(--gold);color:#2a1f05}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg.err{background:#4a1f1d;border:1px solid #7a2f2b}
+.msg.ok{background:#1d4a30;border:1px solid #2f7a4b}
+.thanks{text-align:center;padding:30px 10px}
+.thanks .big{font-family:var(--display);font-size:52px;line-height:1;margin:0 0 10px}
+.empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+footer a{color:var(--muted)}
+/* panel */
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-bottom:10px}
+.bar .name{min-width:0;overflow-wrap:anywhere;font-weight:500}
+.bar .n{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.bar .track{grid-column:1/-1;height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .6s ease}
+.bar.lead .name::after{content:" 👑"}
+.stat{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:14px;margin-bottom:6px}
+.stat b{color:var(--fg);font-size:28px;font-family:var(--display)}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0}
+.row .btn{width:auto;margin:0;padding:12px 16px;font-size:15px}
+.list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.thumbs div{position:relative}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block}.thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:13px;line-height:22px;padding:0;cursor:pointer}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg2);border-radius:10px;padding:8px 8px 8px 12px}
+.item span{min-width:0;overflow-wrap:anywhere}
+.item button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block}
+[hidden]{display:none!important}
+
+.polas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 18px;margin:0 -4px 6px;scrollbar-width:none}
+.polas::-webkit-scrollbar{display:none}
+.polas img{flex:0 0 auto;width:126px;height:126px;object-fit:cover;border:6px solid #fff8ea;border-bottom-width:22px;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.45);scroll-snap-align:center;background:#fff8ea}
+.polas img:nth-child(odd){transform:rotate(-3deg)}.polas img:nth-child(even){transform:rotate(2.5deg)}
+.polas img:nth-child(3n){transform:rotate(1deg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Premios de la Posada<span id="subtitle">Vota por tus parejas favoritas</span></h1>
+
+  <!-- ====== VOTACIÓN ====== -->
+  <section id="vote">
+    <div class="polas" id="polas" hidden></div>
+    <p class="sub">Un voto por persona. Puedes cambiarlo mientras siga abierta la votación.</p>
+    <div class="card">
+      <label class="lbl" for="voter">¿Cómo te llamas?</label>
+      <input type="text" id="voter" placeholder="Tu nombre" maxlength="40" autocomplete="name">
+    </div>
+    <div id="cats"></div>
+    <div class="card">
+      <span class="eyebrow">¿Falta una pareja?</span>
+      <div class="row">
+        <input type="text" id="newCouple" placeholder="Ej. Andrés y Azul" maxlength="60">
+        <button class="btn secondary" id="addCouple" type="button">Agregar</button>
+      </div>
+      <p class="hint" style="text-align:left">Aparecerá en las cuatro categorías para todos.</p>
+    </div>
+    <button class="btn" id="send" type="button">Enviar mis votos 🎄</button>
+    <div id="voteMsg"></div>
+  </section>
+
+  <section id="thanks" class="thanks" hidden>
+    <p class="big">🎉</p>
+    <h2 style="font-family:var(--display);font-size:30px;margin:0 0 8px">¡Gracias, <span id="thanksName"></span>!</h2>
+    <p class="sub">Tus votos quedaron registrados. Los ganadores se anuncian en la fiesta.</p>
+    <button class="btn secondary" id="again" type="button">Cambiar mis votos</button>
+  </section>
+
+  <!-- ====== PANEL ====== -->
+  <section id="panel" hidden>
+    <div class="card" id="pinCard">
+      <label class="lbl" for="pin">PIN del anfitrión</label>
+      <div class="row">
+        <input type="password" id="pin" inputmode="numeric" placeholder="••••">
+        <button class="btn gold" id="enter" type="button">Entrar</button>
+      </div>
+      <div id="pinMsg"></div>
+    </div>
+    <div id="panelBody" hidden>
+      <div class="card">
+        <div class="stat"><span class="live"><i></i> En vivo</span><span><b id="totalVotes">0</b> votantes</span></div>
+      </div>
+      <div id="results"></div>
+      <div class="card">
+        <span class="eyebrow">Parejas registradas</span>
+        <div class="row">
+          <input type="text" id="adminCouple" placeholder="Nombre de la pareja" maxlength="60">
+          <button class="btn gold" id="adminAdd" type="button">Agregar</button>
+        </div>
+        <div class="list" id="coupleList"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Fotos de la página</span>
+        <p class="hint" style="text-align:left;margin:0 0 10px">Se achican solas y aparecen arriba de la votación.</p>
+        <input type="file" id="photoFiles" accept="image/*" multiple hidden>
+        <button class="btn gold" id="photoBtn" type="button">Subir fotos</button>
+        <div class="thumbs" id="photoList"></div>
+        <div id="photoMsg"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Zona de peligro</span>
+        <button class="btn secondary" id="resetAsk" type="button">Borrar todos los votos</button>
+        <div id="resetConfirm" hidden style="margin-top:10px">
+          <p class="hint">¿Seguro? Se borran los votos, las parejas se quedan.</p>
+          <button class="btn" id="resetYes" type="button">Sí, borrar votos</button>
+        </div>
+        <div id="adminMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot"><a href="#panel" id="toPanel">Panel del anfitrión</a></footer>
+</div>
+
+<script>
+const CATS=[
+ {id:"random",  name:"Pareja más random",     desc:"Los que nadie se explica cómo acabaron juntos."},
+ {id:"peda",    name:"Pareja más peda",       desc:"Se les notaba desde la primera canción."},
+ {id:"outfit",  name:"Mejor outfit",          desc:"Vinieron a la posada como a una alfombra roja."},
+ {id:"ambiente",name:"Pareja más ambientada", desc:"Sin ellos no hay fiesta."}
+];
+const BASE="https://uiqillhmbbkztykmxjco.supabase.co/functions/v1/posada";
+const API=BASE+"/api";
+let couples=[], picks={}, pin=null, pollTimer=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+async function api(path,body,method){
+  const r=await fetch(API+path,{method:method||(body?"POST":"GET"),headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error||"Algo falló, intenta de nuevo");
+  return j;
+}
+function msg(el,text,kind){el.innerHTML=text?`<div class="msg ${kind}">${esc(text)}</div>`:""}
+
+/* ---------- votación ---------- */
+function renderCats(){
+  const box=$("#cats");
+  if(!couples.length){box.innerHTML=`<div class="card empty">Todavía no hay parejas registradas. Agrega la tuya aquí abajo 👇</div>`;return}
+  box.innerHTML=CATS.map(c=>`<div class="card cat"><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><div class="chips" data-cat="${c.id}">${
+    couples.map(p=>`<button type="button" class="chip" data-id="${p.id}" aria-pressed="${picks[c.id]===p.id}">${esc(p.name)}</button>`).join("")
+  }</div></div>`).join("");
+}
+$("#cats").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  const cat=b.parentElement.dataset.cat, id=Number(b.dataset.id);
+  picks[cat]=picks[cat]===id?undefined:id;
+  b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(picks[cat]===Number(x.dataset.id))));
+});
+$("#addCouple").onclick=async()=>{
+  const name=$("#newCouple").value.trim(); if(!name) return;
+  try{ await api("/couples",{name}); $("#newCouple").value=""; await loadCouples(); msg($("#voteMsg"),"Pareja agregada ✓","ok"); }
+  catch(e){ msg($("#voteMsg"),e.message,"err") }
+};
+$("#send").onclick=async()=>{
+  const voter=$("#voter").value.trim();
+  if(!voter) return msg($("#voteMsg"),"Pon tu nombre primero","err");
+  const votes={}; CATS.forEach(c=>{ if(picks[c.id]) votes[c.id]=picks[c.id] });
+  if(!Object.keys(votes).length) return msg($("#voteMsg"),"Elige al menos una pareja","err");
+  $("#send").disabled=true;
+  try{ await api("/vote",{voter,votes}); store.set("posada_voter",voter); store.set("posada_picks",JSON.stringify(picks));
+       $("#thanksName").textContent=voter; $("#vote").hidden=true; $("#thanks").hidden=false; window.scrollTo(0,0); }
+  catch(e){ msg($("#voteMsg"),e.message,"err") }
+  $("#send").disabled=false;
+};
+$("#again").onclick=()=>{ $("#thanks").hidden=true; $("#vote").hidden=false; renderCats() };
+async function loadCouples(){ const j=await api("/state"); couples=j.couples; renderCats(); renderPolas(j.photos||[]); }
+
+/* ---------- panel ---------- */
+function renderPanel(j){
+  couples=j.couples; $("#totalVotes").textContent=j.voters; renderPhotoList(j.photos||[]);
+  $("#results").innerHTML=CATS.map(c=>{
+    const rows=couples.map(p=>({name:p.name,n:(j.tally[c.id]||{})[p.id]||0})).sort((a,b)=>b.n-a.n);
+    const max=Math.max(1,...rows.map(r=>r.n)), top=rows[0]&&rows[0].n>0?rows[0].n:-1;
+    return `<div class="card"><span class="eyebrow">${esc(c.name)}</span>${
+      rows.length?rows.map(r=>`<div class="bar ${r.n===top?"lead":""}"><span class="name">${esc(r.name)}</span><span class="n">${r.n}</span><div class="track"><div class="fill" style="width:${r.n/max*100}%"></div></div></div>`).join("")
+      :`<div class="empty">Sin parejas aún</div>`}</div>`}).join("");
+  $("#coupleList").innerHTML=couples.map(p=>`<div class="item"><span>${esc(p.name)}</span><button type="button" data-del="${p.id}">Quitar</button></div>`).join("")||`<div class="empty">Agrega la primera pareja</div>`;
+}
+async function refresh(){ try{ renderPanel(await api("/state")) }catch(e){} }
+$("#enter").onclick=async()=>{
+  const p=$("#pin").value.trim();
+  try{ await api("/admin/check",{pin:p}); pin=p; store.set("posada_pin",p); $("#pinCard").hidden=true; $("#panelBody").hidden=false; refresh(); pollTimer=setInterval(refresh,4000); }
+  catch(e){ msg($("#pinMsg"),"PIN incorrecto","err") }
+};
+$("#adminAdd").onclick=async()=>{
+  const name=$("#adminCouple").value.trim(); if(!name) return;
+  try{ await api("/couples",{name}); $("#adminCouple").value=""; refresh() }catch(e){ msg($("#adminMsg"),e.message,"err") }
+};
+$("#coupleList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]"); if(!b) return;
+  try{ await api("/admin/couple",{pin,id:Number(b.dataset.del)},"DELETE"); refresh() }catch(e){ msg($("#adminMsg"),e.message,"err") }
+});
+$("#resetAsk").onclick=()=>{ $("#resetConfirm").hidden=!$("#resetConfirm").hidden };
+$("#resetYes").onclick=async()=>{ try{ await api("/admin/reset",{pin}); $("#resetConfirm").hidden=true; msg($("#adminMsg"),"Votos borrados","ok"); refresh() }catch(e){ msg($("#adminMsg"),e.message,"err") } };
+
+
+/* ---------- fotos ---------- */
+const IMG=id=>BASE+"/img/"+id;
+function renderPolas(ids){ const el=$("#polas"); el.hidden=!ids.length; el.innerHTML=ids.map(i=>`<img src="${IMG(i)}?v=${i}" alt="" loading="lazy">`).join("") }
+function renderPhotoList(ids){ $("#photoList").innerHTML=ids.map(i=>`<div><img src="${IMG(i)}" alt=""><button type="button" data-delimg="${i}" aria-label="Quitar foto">×</button></div>`).join("") }
+$("#photoBtn").onclick=()=>$("#photoFiles").click();
+$("#photoFiles").onchange=async e=>{
+  const files=[...e.target.files]; if(!files.length) return; let n=0;
+  msg($("#photoMsg"),`Subiendo ${files.length}…`,"ok");
+  for(const f of files){
+    try{
+      const b64=await shrink(f);
+      await api("/admin/asset",{pin,b64,mime:"image/jpeg"}); n++;
+    }catch(err){ console.error(err) }
+  }
+  e.target.value=""; msg($("#photoMsg"),`${n} foto${n===1?"":"s"} subida${n===1?"":"s"} ✓`,"ok"); refresh();
+};
+function shrink(file){ return new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>{ const S=320,c=document.createElement("canvas"); c.width=c.height=S; const x=c.getContext("2d"); const s=Math.min(img.width,img.height); x.drawImage(img,(img.width-s)/2,(img.height-s)*0.4,s,s,0,0,S,S); res(c.toDataURL("image/jpeg",0.72).split(",")[1]) }; img.onerror=rej; img.src=URL.createObjectURL(file) }) }
+$("#photoList").addEventListener("click",async e=>{ const b=e.target.closest("[data-delimg]"); if(!b) return; try{ await api("/admin/asset",{pin,id:Number(b.dataset.delimg)},"DELETE"); refresh() }catch(err){ msg($("#photoMsg"),err.message,"err") } });
+
+/* ---------- rutas ---------- */
+function route(){
+  const isPanel=location.hash==="#panel";
+  $("#panel").hidden=!isPanel; $("#foot").hidden=isPanel;
+  $("#vote").hidden=isPanel||!$("#thanks").hidden; if(isPanel) $("#thanks").hidden=true;
+  $("#subtitle").textContent=isPanel?"Panel del anfitrión":"Vota por tus parejas favoritas";
+  if(isPanel){ const saved=store.get("posada_pin"); if(saved&&!pin){ $("#pin").value=saved; $("#enter").click() } }
+  else { clearInterval(pollTimer); pollTimer=null; loadCouples().catch(()=>msg($("#voteMsg"),"No se pudo conectar, revisa tu internet","err")) }
+}
+window.addEventListener("hashchange",route);
+(function init(){
+  const v=store.get("posada_voter"); if(v) $("#voter").value=v;
+  try{ picks=JSON.parse(store.get("posada_picks")||"{}") }catch{ picks={} }
+  route();
+})();
+</script>
+</body>
+</html>
