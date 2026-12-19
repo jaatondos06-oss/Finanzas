@@ -96,35 +96,6 @@ footer a{color:var(--muted)}
       <input type="text" id="voter" placeholder="Tu nombre" maxlength="40" autocomplete="name">
     </div>
     <div id="cats"></div>
-    <div class="card">
-      <span class="eyebrow">¿Falta una pareja?</span>
-      <div class="row">
-        <input type="text" id="newCouple" placeholder="Ej. Andrés y Azul" maxlength="60">
-        <button class="btn secondary" id="addCouple" type="button">Agregar</button>
-      </div>
-      <p class="hint" style="text-align:left">Aparecerá en las cuatro categorías para todos.</p>
-    </div>
-    <button class="btn" id="send" type="button">Enviar mis votos 🎄</button>
-    <div id="voteMsg"></div>
-  </section>
-
-  <section id="thanks" class="thanks" hidden>
-    <p class="big">🎉</p>
-    <h2 style="font-family:var(--display);font-size:30px;margin:0 0 8px">¡Gracias, <span id="thanksName"></span>!</h2>
-    <p class="sub">Tus votos quedaron registrados. Los ganadores se anuncian en la fiesta.</p>
-    <button class="btn secondary" id="again" type="button">Cambiar mis votos</button>
-  </section>
-
-  <!-- ====== PANEL ====== -->
-  <section id="panel" hidden>
-    <div class="card" id="pinCard">
-      <label class="lbl" for="pin">PIN del anfitrión</label>
-      <div class="row">
-        <input type="password" id="pin" inputmode="numeric" placeholder="••••">
-        <button class="btn gold" id="enter" type="button">Entrar</button>
-      </div>
-      <div id="pinMsg"></div>
-    </div>
     <div id="panelBody" hidden>
       <div class="card">
         <div class="stat"><span class="live"><i></i> En vivo</span><span><b id="totalVotes">0</b> votantes</span></div>
@@ -186,7 +157,7 @@ function msg(el,text,kind){el.innerHTML=text?`<div class="msg ${kind}">${esc(tex
 /* ---------- votación ---------- */
 function renderCats(){
   const box=$("#cats");
-  if(!couples.length){box.innerHTML=`<div class="card empty">Todavía no hay parejas registradas. Agrega la tuya aquí abajo 👇</div>`;return}
+  if(!couples.length){box.innerHTML=`<div class="card empty">Todavía no hay parejas registradas.</div>`;return}
   box.innerHTML=CATS.map(c=>`<div class="card cat"><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><div class="chips" data-cat="${c.id}">${
     couples.map(p=>`<button type="button" class="chip" data-id="${p.id}" aria-pressed="${picks[c.id]===p.id}">${esc(p.name)}</button>`).join("")
   }</div></div>`).join("");
@@ -197,11 +168,6 @@ $("#cats").addEventListener("click",e=>{
   picks[cat]=picks[cat]===id?undefined:id;
   b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(picks[cat]===Number(x.dataset.id))));
 });
-$("#addCouple").onclick=async()=>{
-  const name=$("#newCouple").value.trim(); if(!name) return;
-  try{ await api("/couples",{name}); $("#newCouple").value=""; await loadCouples(); msg($("#voteMsg"),"Pareja agregada ✓","ok"); }
-  catch(e){ msg($("#voteMsg"),e.message,"err") }
-};
 $("#send").onclick=async()=>{
   const voter=$("#voter").value.trim();
   if(!voter) return msg($("#voteMsg"),"Pon tu nombre primero","err");
@@ -235,7 +201,7 @@ $("#enter").onclick=async()=>{
 };
 $("#adminAdd").onclick=async()=>{
   const name=$("#adminCouple").value.trim(); if(!name) return;
-  try{ await api("/couples",{name}); $("#adminCouple").value=""; refresh() }catch(e){ msg($("#adminMsg"),e.message,"err") }
+  try{ await api("/couples",{name,pin}); $("#adminCouple").value=""; refresh() }catch(e){ msg($("#adminMsg"),e.message,"err") }
 };
 $("#coupleList").addEventListener("click",async e=>{
   const b=e.target.closest("[data-del]"); if(!b) return;
